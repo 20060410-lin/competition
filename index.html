@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <metema name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>名画改造计划 - Canva可画</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <div id="app">
+        <div id="welcome-page" class="page active">
+            <div class="welcome-background">
+                <div class="floating-painting painting-1"></div>
+                <div class="floating-painting painting-2"></div>
+                <div class="floating-painting painting-3"></div>
+                <div class="particles-container" id="particles-container"></div>
+            </div>
+            <div class="welcome-content">
+                <div class="logo-container animate__animated animate__fadeInDown">
+                    <img src="assets/brand/Canva-CN-Gradient.gif" alt="Canva可画" class="brand-logo">
+                </div>
+                <h1 class="title animate__animated animate__fadeInUp animate__delay-1s">名画改造计划</h1>
+                <p class="subtitle animate__animated animate__fadeIn animate__delay-2s">让经典名画焕发新生</p>
+                <button id="start-btn" class="start-button animate__animated animate__fadeInUp animate__delay-3s">
+                    <span>开始创作</span>
+                    <div class="button-glow"></div>
+                </button>
+                <div class="features-showcase animate__animated animate__fadeIn animate__delay-4s">
+                    <div class="feature-item">
+                        <span class="feature-icon">🎨</span>
+                        <span class="feature-text">丰富素材</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✂️</span>
+                        <span class="feature-text">自由编辑</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">💾</span>
+                        <span class="feature-text">一键保存</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="create-page" class="page">
+            <header class="header">
+                <button id="back-btn" class="back-button">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <h2 class="page-title">名画改造计划</h2>
+                <img src="assets/brand/SOCIAL LOGO - GRADIENT.png" alt="Canva" class="header-logo">
+            </header>
+
+            <div class="main-content-area">
+                <aside class="sidebar">
+                    <div class="sidebar-section">
+                        <div class="section-title">选择名画</div>
+                        <div class="painting-carousel" id="painting-carousel">
+                            <div class="painting-card active" data-painting="mona-lisa">
+                                <img src="assets/paintings/蒙娜丽莎小.png" alt="蒙娜丽莎">
+                                <span class="painting-name">蒙娜丽莎</span>
+                            </div>
+                            <div class="painting-card" data-painting="scream">
+                                <img src="assets/paintings/呐喊小.png" alt="呐喊">
+                                <span class="painting-name">呐喊</span>
+                            </div>
+                            <div class="painting-card" data-painting="pearl">
+                                <img src="assets/paintings/戴珍珠耳环的少女小.png" alt="戴珍珠耳环的少女">
+                                <span class="painting-name">戴珍珠耳环的少女</span>
+                            </div>
+                            <div class="painting-card" data-painting="van-gogh">
+                                <img src="assets/paintings/梵高自画像小.png" alt="梵高自画像">
+                                <span class="painting-name">梵高自画像</span>
+                            </div>
+                            <div class="painting-card" data-painting="pearl-big">
+                                <img src="assets/paintings/珍珠少女大.png" alt="珍珠少女">
+                                <span class="painting-name">珍珠少女</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <div class="section-title">背景</div>
+                        <div class="bg-carousel" id="bg-carousel">
+                            <div class="bg-card active" data-bg="none">
+                                <div class="bg-none">无</div>
+                            </div>
+                            <div class="bg-card" data-bg="bg1">
+                                <img src="assets/backgrounds/p1-p10.jpg" alt="背景1">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <div class="section-title">素材</div>
+                        <div class="sticker-panel">
+                            <div class="panel-tabs">
+                                <button class="tab-btn active" data-tab="accessory">配饰</button>
+                                <button class="tab-btn" data-tab="emoji">Emoji</button>
+                                <button class="tab-btn" data-tab="text">文字</button>
+                            </div>
+                            <div class="panel-content">
+                            <div class="tab-content active" id="accessory-tab">
+                                <div class="sticker-grid">
+                                    <div class="sticker-item" data-sticker="sunglasses" data-type="accessory">
+                                        <img src="assets/accessories/墨镜.png" alt="墨镜">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="colorful-sunglasses1" data-type="accessory">
+                                        <img src="assets/accessories/彩色墨镜1.png" alt="彩色墨镜1">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="colorful-sunglasses2" data-type="accessory">
+                                        <img src="assets/accessories/彩色墨镜2.png" alt="彩色墨镜2">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="headphone" data-type="accessory">
+                                        <img src="assets/accessories/头戴式耳机.png" alt="耳机">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="tea1" data-type="accessory">
+                                        <img src="assets/accessories/奶茶1.png" alt="奶茶1">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="tea2" data-type="accessory">
+                                        <img src="assets/accessories/奶茶2.png" alt="奶茶2">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="cap-white" data-type="accessory">
+                                        <img src="assets/accessories/棒球帽白.png" alt="白帽">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="cap-black" data-type="accessory">
+                                        <img src="assets/accessories/棒球帽黑.png" alt="黑帽">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-content" id="emoji-tab">
+                                <div class="sticker-grid">
+                                    <div class="sticker-item" data-sticker="100" data-type="emoji">
+                                        <img src="assets/emoji/100分.png" alt="100分">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="kiss" data-type="emoji">
+                                        <img src="assets/emoji/亲.png" alt="亲">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="cool-smile" data-type="emoji">
+                                        <img src="assets/emoji/墨镜笑脸.png" alt="墨镜笑脸">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="thumb" data-type="emoji">
+                                        <img src="assets/emoji/大拇指.png" alt="大拇指">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="happy" data-type="emoji">
+                                        <img src="assets/emoji/开心.png" alt="开心">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="star" data-type="emoji">
+                                        <img src="assets/emoji/星星.png" alt="星星">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="sweat" data-type="emoji">
+                                        <img src="assets/emoji/汗水.png" alt="汗水">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="fire" data-type="emoji">
+                                        <img src="assets/emoji/火焰.png" alt="火焰">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="heart1" data-type="emoji">
+                                        <img src="assets/emoji/爱心1.png" alt="爱心">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="heart2" data-type="emoji">
+                                        <img src="assets/emoji/爱心2.png" alt="爱心2">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="heart-smile" data-type="emoji">
+                                        <img src="assets/emoji/爱心笑脸.png" alt="爱心笑脸">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="dog" data-type="emoji">
+                                        <img src="assets/emoji/狗头.png" alt="狗头">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-content" id="text-tab">
+                                <div class="sticker-grid">
+                                    <div class="sticker-item" data-sticker="master-silent" data-type="text">
+                                        <img src="assets/texts/大师看了都沉默.png" alt="大师看了都沉默">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="master-level" data-type="text">
+                                        <img src="assets/texts/大师级操作.png" alt="大师级操作">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="renaissance" data-type="text">
+                                        <img src="assets/texts/文艺复兴.png" alt="文艺复兴">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="trendy" data-type="text">
+                                        <img src="assets/texts/潮到风湿.png" alt="潮到风湿">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="god-work" data-type="text">
+                                        <img src="assets/texts/神作.png" alt="神作">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="art-top" data-type="text">
+                                        <img src="assets/texts/艺术界顶流.png" alt="艺术界顶流">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="canva1" data-type="text">
+                                        <img src="assets/texts/这很Canva.png" alt="这很Canva">
+                                    </div>
+                                    <div class="sticker-item" data-sticker="canva2" data-type="text">
+                                        <img src="assets/texts/这很Canva2.png" alt="这很Canva2">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <main class="workspace">
+                    <div class="canvas-container" id="canvas-container">
+                        <canvas id="main-canvas"></canvas>
+                        <div class="sticker-layer" id="sticker-layer"></div>
+                    </div>
+
+                    <div class="sticker-editor" id="sticker-editor">
+                        <div class="editor-header">
+                            <span class="editor-title">编辑贴纸</span>
+                            <button id="close-editor" class="close-editor">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                    <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="editor-controls">
+                            <div class="control-group">
+                                <label>缩放</label>
+                                <input type="range" id="scale-slider" min="0.3" max="3" step="0.1" value="1">
+                            </div>
+                            <div class="control-group">
+                                <label>旋转</label>
+                                <input type="range" id="rotate-slider" min="-180" max="180" step="1" value="0">
+                            </div>
+                            <div class="control-group">
+                                <label>透明度</label>
+                                <input type="range" id="opacity-slider" min="0.1" max="1" step="0.1" value="1">
+                            </div>
+                            <div class="control-group">
+                                <label>层次</label>
+                                <div class="layer-buttons">
+                                    <button id="layer-up" class="layer-btn" title="上移一层">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                            <path d="M12 19V5M5 12L12 5L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </button>
+                                    <button id="layer-down" class="layer-btn" title="下移一层">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                            <path d="M12 5V19M5 12L12 19L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <button id="delete-sticker" class="delete-btn">删除</button>
+                        </div>
+                    </div>
+                </main>
+            </div>
+
+            <div class="sticker-panel-mobile" id="sticker-panel-mobile">
+                <div class="panel-tabs-mobile">
+                    <button class="tab-btn active" data-tab="accessory">配饰</button>
+                    <button class="tab-btn" data-tab="emoji">Emoji</button>
+                    <button class="tab-btn" data-tab="text">文字</button>
+                </div>
+                <div class="panel-content-mobile">
+                    <div class="tab-content active" id="accessory-tab-mobile">
+                        <div class="sticker-grid-mobile">
+                            <div class="sticker-item" data-sticker="sunglasses" data-type="accessory">
+                                <img src="assets/accessories/墨镜.png" alt="墨镜">
+                            </div>
+                            <div class="sticker-item" data-sticker="colorful-sunglasses1" data-type="accessory">
+                                <img src="assets/accessories/彩色墨镜1.png" alt="彩色墨镜1">
+                            </div>
+                            <div class="sticker-item" data-sticker="colorful-sunglasses2" data-type="accessory">
+                                <img src="assets/accessories/彩色墨镜2.png" alt="彩色墨镜2">
+                            </div>
+                            <div class="sticker-item" data-sticker="headphone" data-type="accessory">
+                                <img src="assets/accessories/头戴式耳机.png" alt="耳机">
+                            </div>
+                            <div class="sticker-item" data-sticker="tea1" data-type="accessory">
+                                <img src="assets/accessories/奶茶1.png" alt="奶茶1">
+                            </div>
+                            <div class="sticker-item" data-sticker="tea2" data-type="accessory">
+                                <img src="assets/accessories/奶茶2.png" alt="奶茶2">
+                            </div>
+                            <div class="sticker-item" data-sticker="cap-white" data-type="accessory">
+                                <img src="assets/accessories/棒球帽白.png" alt="白帽">
+                            </div>
+                            <div class="sticker-item" data-sticker="cap-black" data-type="accessory">
+                                <img src="assets/accessories/棒球帽黑.png" alt="黑帽">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="emoji-tab-mobile">
+                        <div class="sticker-grid-mobile">
+                            <div class="sticker-item" data-sticker="100" data-type="emoji">
+                                <img src="assets/emoji/100分.png" alt="100分">
+                            </div>
+                            <div class="sticker-item" data-sticker="kiss" data-type="emoji">
+                                <img src="assets/emoji/亲.png" alt="亲">
+                            </div>
+                            <div class="sticker-item" data-sticker="cool-smile" data-type="emoji">
+                                <img src="assets/emoji/墨镜笑脸.png" alt="墨镜笑脸">
+                            </div>
+                            <div class="sticker-item" data-sticker="thumb" data-type="emoji">
+                                <img src="assets/emoji/大拇指.png" alt="大拇指">
+                            </div>
+                            <div class="sticker-item" data-sticker="happy" data-type="emoji">
+                                <img src="assets/emoji/开心.png" alt="开心">
+                            </div>
+                            <div class="sticker-item" data-sticker="star" data-type="emoji">
+                                <img src="assets/emoji/星星.png" alt="星星">
+                            </div>
+                            <div class="sticker-item" data-sticker="sweat" data-type="emoji">
+                                <img src="assets/emoji/汗水.png" alt="汗水">
+                            </div>
+                            <div class="sticker-item" data-sticker="fire" data-type="emoji">
+                                <img src="assets/emoji/火焰.png" alt="火焰">
+                            </div>
+                            <div class="sticker-item" data-sticker="heart1" data-type="emoji">
+                                <img src="assets/emoji/爱心1.png" alt="爱心">
+                            </div>
+                            <div class="sticker-item" data-sticker="heart2" data-type="emoji">
+                                <img src="assets/emoji/爱心2.png" alt="爱心2">
+                            </div>
+                            <div class="sticker-item" data-sticker="heart-smile" data-type="emoji">
+                                <img src="assets/emoji/爱心笑脸.png" alt="爱心笑脸">
+                            </div>
+                            <div class="sticker-item" data-sticker="dog" data-type="emoji">
+                                <img src="assets/emoji/狗头.png" alt="狗头">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="text-tab-mobile">
+                        <div class="sticker-grid-mobile">
+                            <div class="sticker-item" data-sticker="master-silent" data-type="text">
+                                <img src="assets/texts/大师看了都沉默.png" alt="大师看了都沉默">
+                            </div>
+                            <div class="sticker-item" data-sticker="master-level" data-type="text">
+                                <img src="assets/texts/大师级操作.png" alt="大师级操作">
+                            </div>
+                            <div class="sticker-item" data-sticker="renaissance" data-type="text">
+                                <img src="assets/texts/文艺复兴.png" alt="文艺复兴">
+                            </div>
+                            <div class="sticker-item" data-sticker="trendy" data-type="text">
+                                <img src="assets/texts/潮到风湿.png" alt="潮到风湿">
+                            </div>
+                            <div class="sticker-item" data-sticker="god-work" data-type="text">
+                                <img src="assets/texts/神作.png" alt="神作">
+                            </div>
+                            <div class="sticker-item" data-sticker="art-top" data-type="text">
+                                <img src="assets/texts/艺术界顶流.png" alt="艺术界顶流">
+                            </div>
+                            <div class="sticker-item" data-sticker="canva1" data-type="text">
+                                <img src="assets/texts/这很Canva.png" alt="这很Canva">
+                            </div>
+                            <div class="sticker-item" data-sticker="canva2" data-type="text">
+                                <img src="assets/texts/这很Canva2.png" alt="这很Canva2">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-bar">
+                <button id="undo-btn" class="control-btn" title="撤销">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 10H16C18.2091 10 20 11.7909 20 14V14C20 16.2091 18.2091 18 16 18H12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M3 10L7 6M3 10L7 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <button id="redo-btn" class="control-btn" title="重做">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M21 10H8C5.79086 10 4 11.7909 4 14V14C4 16.2091 5.79086 18 8 18H12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M21 10L17 6M21 10L17 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <button id="clear-btn" class="control-btn" title="清空">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 6H5H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M8 6V4C8 3.44772 8.44772 3 9 3H15C15.5523 3 16 3.44772 16 4V6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M19 6V20C19 20.5523 18.5523 21 18 21H6C5.44772 21 5 20.5523 5 20V6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <button id="sound-toggle" class="control-btn" title="音效">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" id="sound-on-icon">
+                        <path d="M15.5 8.5A4.23 4.23 0 0 1 17 11.5a4.23 4.23 0 0 1-1.5 3M19.5 5a7.74 7.74 0 0 1 2.5 6.5 7.74 7.74 0 0 1-2.5 6.5M3 11H7L12 5V19L7 13H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" id="sound-off-icon" style="display: none;">
+                        <path d="M5.5 8.5L10 12L5.5 15.5V8.5ZM10 4L15.5 9.5M15.5 14.5L10 20M19 9.5L16.5 12L19 14.5M16.5 12L19 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <button id="save-btn" class="control-btn primary" title="保存">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M19 21H5C4.44772 21 4 20.5523 4 20V4C4 3.44772 4.44772 3 5 3H16L20 7V20C20 20.5523 19.5523 21 19 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M16 3V7H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M12 11V17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M9 14L12 17L15 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <button id="share-btn" class="control-btn primary" title="分享">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M18 8C19.6569 8 21 6.65685 21 5C21 3.34315 19.6569 2 18 2C16.3431 2 15 3.34315 15 5C15 6.65685 16.3431 8 18 8Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M6 15C7.65685 15 9 13.6569 9 12C9 10.3431 7.65685 9 6 9C4.34315 9 3 10.3431 3 12C3 13.6569 4.34315 15 6 15Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M18 22C19.6569 22 21 20.6569 21 19C21 17.3431 19.6569 16 18 16C16.3431 16 15 17.3431 15 19C15 20.6569 16.3431 22 18 22Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M8.59 13.51L15.42 17.49" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M15.41 6.51L8.59 10.49" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <button id="complete-btn" class="control-btn" title="完成改造" style="background: linear-gradient(135deg, #F97316 0%, #F59E0B 100%);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 完成页面 -->
+        <div id="complete-page" class="page">
+            <div class="complete-background">
+                <div class="particles-container" id="complete-particles"></div>
+            </div>
+            <div class="complete-content">
+                <div class="logo-container animate__animated animate__fadeInDown">
+                    <img src="assets/brand/Canva-CN-Gradient.gif" alt="Canva可画" class="brand-logo">
+                </div>
+                <h1 class="complete-title animate__animated animate__fadeInUp animate__delay-1s">🎉 改造完成！</h1>
+                <div class="result-container animate__animated animate__zoomIn animate__delay-2s">
+                    <div class="result-frame">
+                        <img id="result-image" alt="你的作品">
+                    </div>
+                </div>
+                <div class="evaluation-container animate__animated animate__fadeInUp animate__delay-3s">
+                    <div class="evaluation-score">
+                        <span class="score-label">艺术评分</span>
+                        <span class="score-value" id="score-value">99</span>
+                        <span class="score-max">/100</span>
+                    </div>
+                    <div class="evaluation-content">
+                        <p class="evaluation-comment" id="evaluation-comment">这是一件非凡的艺术作品！融合了传统与现代的完美结合！</p>
+                        <p class="evaluation-conclusion" id="evaluation-conclusion">你的创意令人赞叹！继续保持你的艺术天赋！</p>
+                    </div>
+                </div>
+                <div class="complete-actions animate__animated animate__fadeInUp animate__delay-4s">
+                    <button id="download-result-btn" class="action-btn action-btn-primary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        下载作品
+                    </button>
+                    <button id="recreate-btn" class="action-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M14 3v4a1 1 0 001 1h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M17 21h-10a4 4 0 01-4-4V5a2 2 0 012-2h4.586M21 14a2 2 0 01-2 2H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        重新创作
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <div id="loading" class="loading">
+        <div class="loading-spinner"></div>
+        <p>正在保存...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
